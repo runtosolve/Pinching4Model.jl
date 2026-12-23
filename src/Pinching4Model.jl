@@ -239,10 +239,10 @@ end
 
 
 function revertToStart(
-    envlpPosStrain::Vector{Float64},
-    envlpPosStress::Vector{Float64},
-    envlpNegStrain::Vector{Float64},
-    envlpNegStress::Vector{Float64},
+    envlpPosStrain::AbstractVector{<:Real},
+    envlpPosStress::AbstractVector{<:Real},
+    envlpNegStrain::AbstractVector{<:Real},
+    envlpNegStress::AbstractVector{<:Real},
     kElasticPos::Float64,
     kElasticNeg::Float64
 )
@@ -334,12 +334,12 @@ function setTrialStrain(
     lowCstateStress::Float64, hghCstateStress::Float64,
     CminStrainDmnd::Float64, CmaxStrainDmnd::Float64,
     CgammaF::Float64, CgammaK::Float64, CgammaD::Float64,
-    envlpPosStress::Vector{Float64}, envlpPosStrain::Vector{Float64},
+    envlpPosStress::AbstractVector{<:Real}, envlpPosStrain::AbstractVector{<:Real},
     kElasticPosDamgd::Float64, kElasticNegDamgd::Float64,
-    state3Strain::Vector{Float64}, state3Stress::Vector{Float64},
-    kunload::Float64, state4Strain::Vector{Float64}, state4Stress::Vector{Float64},
+    state3Strain::AbstractVector{<:Real}, state3Stress::AbstractVector{<:Real},
+    kunload::Float64, state4Strain::AbstractVector{<:Real}, state4Stress::AbstractVector{<:Real},
     Cstrain::Float64, uMaxDamgd::Float64, uMinDamgd::Float64,
-    envlpNegStrain::Vector{Float64}, envlpNegStress::Vector{Float64},
+    envlpNegStrain::AbstractVector{<:Real}, envlpNegStress::AbstractVector{<:Real},
     kElasticPos::Float64, kElasticNeg::Float64, Cstress::Float64,
     DmgCyc::Int, CnCycle::Float64, energyCapacity::Float64,
     MDL::Inputs,
@@ -351,7 +351,7 @@ function setTrialStrain(
     elasticStrainEnergy::Float64,
     TminStrainDmnd::Float64, TmaxStrainDmnd::Float64,
     gammaKUsed::Float64, gammaFUsed::Float64,
-    envlpPosDamgdStress::Vector{Float64}, envlpNegDamgdStress::Vector{Float64},
+    envlpPosDamgdStress::AbstractVector{<:Real}, envlpNegDamgdStress::AbstractVector{<:Real},
     TnCycle::Float64
 )
     # Trial state initialization
@@ -465,7 +465,7 @@ function commitState(
     TgammaK::Float64, TgammaD::Float64, TgammaF::Float64,
     kElasticPos::Float64, kElasticNeg::Float64,
     gammaKUsed::Float64, gammaFUsed::Float64,
-    envlpPosStress::Vector{Float64}, envlpNegStress::Vector{Float64},
+    envlpPosStress::AbstractVector{<:Real}, envlpNegStress::AbstractVector{<:Real},
     TnCycle::Float64
 )
     # Commit state
@@ -514,15 +514,15 @@ function getstate(
     u::Float64, du::Float64, CstrainRate::Float64, Tstate::Int,
     lowTstateStrain::Float64, lowTstateStress::Float64,
     hghTstateStrain::Float64, hghTstateStress::Float64,
-    envlpPosStrain::Vector{Float64}, envlpPosStress::Vector{Float64},
+    envlpPosStrain::AbstractVector{<:Real}, envlpPosStress::AbstractVector{<:Real},
     Cstrain::Float64, TmaxStrainDmnd::Float64,
     uMaxDamgd::Float64, uMinDamgd::Float64, CgammaF::Float64,
-    envlpNegStrain::Vector{Float64}, envlpNegStress::Vector{Float64},
+    envlpNegStrain::AbstractVector{<:Real}, envlpNegStress::AbstractVector{<:Real},
     Cstress::Float64, CgammaK::Float64, kElasticPos::Float64,
     TminStrainDmnd::Float64, kElasticNeg::Float64,
-    gammaFUsed::Float64, envlpNegDamgdStress::Vector{Float64},
+    gammaFUsed::Float64, envlpNegDamgdStress::AbstractVector{<:Real},
     gammaKUsed::Float64, kElasticPosDamgd::Float64,
-    envlpPosDamgdStress::Vector{Float64}, kElasticNegDamgd::Float64
+    envlpPosDamgdStress::AbstractVector{<:Real}, kElasticNegDamgd::Float64
 )
 
     cid = du * CstrainRate <= 0.0
@@ -658,7 +658,7 @@ function getstate(
 end
 
 
-function posEnvlpStress(u::Float64, envlpPosDamgdStress::Vector{Float64}, envlpPosStrain::Vector{Float64})
+function posEnvlpStress(u::Float64, envlpPosDamgdStress::AbstractVector{<:Real}, envlpPosStrain::AbstractVector{<:Real})
     k = 0.0
     f = 0.0
     i = 1
@@ -684,7 +684,7 @@ function posEnvlpStress(u::Float64, envlpPosDamgdStress::Vector{Float64}, envlpP
 end
 
 
-function negEnvlpStress(u::Float64, envlpNegDamgdStress::Vector{Float64}, envlpNegStrain::Vector{Float64})
+function negEnvlpStress(u::Float64, envlpNegDamgdStress::AbstractVector{<:Real}, envlpNegStrain::AbstractVector{<:Real})
     k = 0.0
     f = 0.0
     i = 1
@@ -714,10 +714,10 @@ end
 function updateDmg(
     strain::Float64, dstrain::Float64,
     TmaxStrainDmnd::Float64, TminStrainDmnd::Float64,
-    envlpPosStrain::Vector{Float64}, envlpNegStrain::Vector{Float64},
+    envlpPosStrain::AbstractVector{<:Real}, envlpNegStrain::AbstractVector{<:Real},
     CnCycle::Float64, Tenergy::Float64, energyCapacity::Float64,
     DmgCyc::Int, elasticStrainEnergy::Float64,
-    envlpPosDamgdStress::Vector{Float64}, envlpNegDamgdStress::Vector{Float64},
+    envlpPosDamgdStress::AbstractVector{<:Real}, envlpNegDamgdStress::AbstractVector{<:Real},
     kElasticPos::Float64, kElasticNeg::Float64,
     TnCycle::Float64, TgammaK::Float64, TgammaD::Float64, TgammaF::Float64,
     MDL::Inputs
@@ -770,7 +770,7 @@ function updateDmg(
 end
 
 
-function Envlp3Tangent(s3Strain::Vector{Float64}, s3Stress::Vector{Float64}, u::Float64)
+function Envlp3Tangent(s3Strain::AbstractVector{<:Real}, s3Stress::AbstractVector{<:Real}, u::Float64)
     k = 0.0
     i = 1
 
@@ -790,7 +790,7 @@ function Envlp3Tangent(s3Strain::Vector{Float64}, s3Stress::Vector{Float64}, u::
 end
 
 
-function Envlp3Stress(s3Strain::Vector{Float64}, s3Stress::Vector{Float64}, u::Float64)
+function Envlp3Stress(s3Strain::AbstractVector{<:Real}, s3Stress::AbstractVector{<:Real}, u::Float64)
     k = 0.0
     f = 0.0
     i = 1
@@ -813,7 +813,7 @@ function Envlp3Stress(s3Strain::Vector{Float64}, s3Stress::Vector{Float64}, u::F
 end
 
 
-function Envlp4Tangent(s4Strain::Vector{Float64}, s4Stress::Vector{Float64}, u::Float64)
+function Envlp4Tangent(s4Strain::AbstractVector{<:Real}, s4Stress::AbstractVector{<:Real}, u::Float64)
     k = 0.0
     i = 1
 
@@ -833,7 +833,7 @@ function Envlp4Tangent(s4Strain::Vector{Float64}, s4Stress::Vector{Float64}, u::
 end
 
 
-function Envlp4Stress(s4Strain::Vector{Float64}, s4Stress::Vector{Float64}, u::Float64)
+function Envlp4Stress(s4Strain::AbstractVector{<:Real}, s4Stress::AbstractVector{<:Real}, u::Float64)
     k = 0.0
     f = 0.0
     i = 1
@@ -972,7 +972,7 @@ function getstate4(state4Strain, state4Stress, kunload, kElasticPosDamgd,
 end
 
 
-function posEnvlpTangent(u::Float64, envlpPosDamgdStress::Vector{Float64}, envlpPosStrain::Vector{Float64})::Float64
+function posEnvlpTangent(u::Float64, envlpPosDamgdStress::AbstractVector{<:Real}, envlpPosStrain::AbstractVector{<:Real})::Float64
     k = 0.0
     i = 1
 
